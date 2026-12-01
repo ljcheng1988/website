@@ -306,21 +306,21 @@ p { margin: 0 0 16px; }
 .gallery--office .gallery-item { grid-column: span 2; max-width: 360px; aspect-ratio: 4 / 3; }
 
 /* ---------- Hong Kong fair announcement ---------- */
-.fair-announce { position: relative; padding: clamp(24px, 4vw, 44px) 0 0; overflow: hidden; }
+.fair-announce { position: relative; padding: clamp(28px, 4vw, 48px) 0 0; overflow: hidden; background: transparent; }
 .fair-announce-card {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: clamp(180px, 24vw, 250px);
-  padding: clamp(28px, 5vw, 54px) clamp(22px, 4vw, 48px);
+  min-height: clamp(150px, 18vw, 210px);
+  padding: clamp(18px, 3vw, 34px) clamp(20px, 4vw, 48px);
   overflow: hidden;
   text-align: center;
-  background: linear-gradient(135deg, #fff6e9 0%, #fff 48%, #eef9f5 100%);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
-.fair-announce-glow { position: absolute; border-radius: 50%; filter: blur(2px); opacity: .5; pointer-events: none; }
+.fair-announce-glow { position: absolute; border-radius: 50%; filter: blur(2px); opacity: .28; pointer-events: none; }
 .fair-announce-glow-a { width: 260px; height: 260px; background: #ffe0a8; top: -150px; right: -90px; }
 .fair-announce-glow-b { width: 220px; height: 220px; background: #ffd2ca; bottom: -150px; left: -80px; }
 .fair-announce-dot {
