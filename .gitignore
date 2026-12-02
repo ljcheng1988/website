@@ -4,3 +4,11 @@ node_modules/
 .vscode/
 .idea/
 *.log
+
+# Original uploads kept locally only - do not publish
+assets/_original-products/
+assets/tradeshow*
+assets/office-view*
+assets/workshop*
+assets/production*
+assets/微信图片_*

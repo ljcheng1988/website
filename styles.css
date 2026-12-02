@@ -337,6 +337,17 @@ p { margin: 0 0 16px; }
 .fair-line-event { font-size: clamp(1rem, 2.3vw, 1.45rem); color: var(--coral-dark); animation-name: fair-line-event; }
 .fair-line-company { font-size: clamp(1.8rem, 4.6vw, 3rem); color: var(--ink); animation-name: fair-line-company; }
 .fair-line-booth { font-size: clamp(1.25rem, 3vw, 2rem); color: var(--mint); animation-name: fair-line-booth; }
+.fair-link {
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+  transition: color .25s ease, opacity .25s ease;
+}
+.fair-link:hover,
+.fair-link:focus-visible { text-decoration: underline; text-decoration-thickness: .07em; text-underline-offset: .18em; }
+.fair-line-booth .fair-link:hover,
+.fair-line-booth .fair-link:focus-visible { color: var(--mint-dark, #168c7d); }
+.fair-link:focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; border-radius: 4px; }
 .fair-line-sep { color: var(--sun); margin: 0 .3em; }
 .fair-booth-label {
   font-family: var(--body);
