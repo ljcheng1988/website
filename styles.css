@@ -344,7 +344,7 @@ p { margin: 0 0 16px; }
   transition: color .25s ease, opacity .25s ease;
 }
 .fair-link:hover,
-.fair-link:focus-visible { text-decoration: underline; text-decoration-thickness: .07em; text-underline-offset: .18em; }
+.fair-link:focus-visible { text-decoration: none; opacity: .82; }
 .fair-line-booth .fair-link:hover,
 .fair-line-booth .fair-link:focus-visible { color: var(--mint-dark, #168c7d); }
 .fair-link:focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; border-radius: 4px; }
