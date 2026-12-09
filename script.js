@@ -56,6 +56,12 @@
     reveals.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
+  /* Discourage image save/download in protected galleries */
+  document.querySelectorAll('.gallery--office').forEach(function (g) {
+    g.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    g.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  });
+
   /* Contact form -> prefilled email */
   var form = document.getElementById('inquiry-form');
   if (form) {

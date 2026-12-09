@@ -12,7 +12,7 @@ about/factory/              Factory gallery
 about/office/               Privacy-conscious office gallery
 about/production/           Production & quality control gallery
 styles.css                  Design system and responsive layout
-script.js                   Navigation, product filters, scroll reveal, contact form
+script.js                   Navigation, product filters, scroll reveal, contact form, gallery protections
 assets/products/            Optimized WebP product photos
 assets/gallery/             Optimized WebP gallery photos
 assets/logo.jpg             WAXSAM logo used in the styled header mark
@@ -68,3 +68,4 @@ GitHub Pages is kept only as a secondary preview at `https://ljcheng1988.github.
 - `v1.0I` — switches the factory photo to an optimised 147 KB JPEG.
 - `v1.0J` — replaces the homepage hero illustrations with cartoon artwork: a cheese fan (top left), a cartoon night-light character (top right), a blue animal lamp (bottom left) and a handheld fan (bottom right, tilted with a slow sway). The cartoons are transparent WebP files in `assets/`; the original AI-generated JPGs stay local only. Also repositions the `OEM / ODM`, `18+ years experiences` and `280+ products` badges.
 - `v1.0K` — adds a year-collapsible trade-show timeline to `about/tradeshows/` listing all 15 shows since 2019 (HKTDC Toys &amp; Games Fair, HKTDC Electronics Fair Spring/Autumn and Hong Kong Mega Show) with date, venue and booth number, plus a `View our HKTDC profile` button linking to the HKTDC supplier store. The photo gallery below is now titled `Booth Highlights` / `All the cool moments from all the fairs`.
+- `v1.0L` — replaces the office gallery with eight new photos in order, exported at three-quarter of the original pixel size and shown in a compact responsive grid. The office section is renamed `Where Ideas Happen.` with new copy about creativity, focus and collaboration. Right-click saving and dragging are discouraged in the office gallery, while the original uploads stay local only. Also refreshes four trade-show gallery images (`tradeshow-3`, `tradeshow-5`, `tradeshow-banner-1` and `tradeshow-banner-2`) as 1200 px wide WebP files to match the other fair photos.
