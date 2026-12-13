@@ -62,37 +62,179 @@
     g.addEventListener('dragstart', function (e) { e.preventDefault(); });
   });
 
-  /* Product catalogue filters */
-  var catalogueButtons = document.querySelectorAll('.catalogue-filters .filter-btn');
-  var catalogueCards = document.querySelectorAll('.catalogue-card');
-  var catalogueVisible = document.getElementById('catalogue-visible');
-  if (catalogueButtons.length && catalogueCards.length) {
+  /* Products dropdown (touch / keyboard) */
+  document.querySelectorAll('.nav-caret').forEach(function (caret) {
+    caret.addEventListener('click', function () {
+      var item = caret.closest('.nav-item');
+      var open = item.classList.toggle('is-open');
+      caret.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  /* Product catalogue: views, family filters, pagination */
+  var catalogueCards = Array.prototype.slice.call(document.querySelectorAll('.catalogue-card'));
+  if (catalogueCards.length) {
+    var CATALOGUE_PAGE_SIZE = 36;
+    var catalogueButtons = document.querySelectorAll('.catalogue-filters .filter-btn');
+    var catalogueViews = document.querySelectorAll('.catalogue-view');
+    var cataloguePager = document.getElementById('catalogue-pagination');
+    var catalogueEmpty = document.getElementById('catalogue-empty');
+    var catalogueRange = document.getElementById('catalogue-range');
+    var catalogueTotal = document.getElementById('catalogue-total');
+    var catalogueToolbar = document.querySelector('.catalogue-toolbar');
+    var heroKicker = document.getElementById('catalogue-kicker');
+    var heroTitle = document.getElementById('catalogue-title');
+    var heroIntro = document.getElementById('catalogue-intro');
+    var heroMeta = document.getElementById('catalogue-meta');
+    var heroDefaults = heroKicker ? {
+      kicker: heroKicker.textContent,
+      title: heroTitle.textContent,
+      intro: heroIntro.textContent,
+      meta: heroMeta.textContent
+    } : null;
+    var heroCopy = {
+      new: {
+        kicker: 'New products',
+        title: 'The newest designs in our range.',
+        intro: 'The 36 most recent additions to the WAXSAM range, across portable fans, desktop fans, mini lamps and desktop lamps. Open any design for sizes, packing and colour options.',
+        meta: '36 newest designs · all four families'
+      },
+      best: {
+        kicker: 'Best sellers',
+        title: 'Our most-loved fans and lamps.',
+        intro: 'A curated selection of 36 proven classics, nine from each family. Every design can be customised for your brand, packaging and market.',
+        meta: '36 best sellers · curated across all four families'
+      }
+    };
+    var catalogueState = { view: 'all', filter: 'all', page: 1 };
+
+    function catalogueInView(card) {
+      if (catalogueState.view === 'new') return card.dataset.new === '1';
+      if (catalogueState.view === 'best') return card.dataset.best === '1';
+      return true;
+    }
+
+    function catalogueInFamily(card, filter) {
+      return filter === 'all' || (card.dataset.families || '').split(' ').indexOf(filter) !== -1;
+    }
+
+    function pagerButton(label, target, disabled, current) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'pager-btn' + (current ? ' is-active' : '');
+      button.textContent = label;
+      button.disabled = disabled;
+      if (current) button.setAttribute('aria-current', 'page');
+      button.addEventListener('click', function () {
+        catalogueState.page = target;
+        renderCatalogue();
+        if (catalogueToolbar) catalogueToolbar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      return button;
+    }
+
+    function renderPager(pages, page) {
+      if (!cataloguePager) return;
+      cataloguePager.innerHTML = '';
+      cataloguePager.hidden = pages <= 1;
+      if (pages <= 1) return;
+      cataloguePager.appendChild(pagerButton('Previous', page - 1, page === 1, false));
+      for (var p = 1; p <= pages; p++) cataloguePager.appendChild(pagerButton(String(p), p, false, p === page));
+      cataloguePager.appendChild(pagerButton('Next', page + 1, page === pages, false));
+    }
+
+    function renderCatalogue() {
+      var filter = catalogueState.filter;
+      var inView = catalogueCards.filter(catalogueInView);
+
+      catalogueButtons.forEach(function (button) {
+        var count = inView.filter(function (card) { return catalogueInFamily(card, button.dataset.filter); }).length;
+        button.querySelector('.filter-count').textContent = String(count);
+      });
+
+      var list = inView.filter(function (card) { return catalogueInFamily(card, filter); });
+      list.sort(function (a, b) {
+        if (filter !== 'all') {
+          /* Products listed in several old-site categories stay in each filter,
+             but their main family is shown first. */
+          var pa = a.dataset.primary === filter ? 0 : 1;
+          var pb = b.dataset.primary === filter ? 0 : 1;
+          if (pa !== pb) return pa - pb;
+        }
+        if (catalogueState.view === 'new') {
+          var byDate = (b.dataset.date || '').localeCompare(a.dataset.date || '');
+          if (byDate !== 0) return byDate;
+        }
+        return catalogueCards.indexOf(a) - catalogueCards.indexOf(b);
+      });
+
+      var pages = Math.max(1, Math.ceil(list.length / CATALOGUE_PAGE_SIZE));
+      if (catalogueState.page > pages) catalogueState.page = pages;
+      var page = catalogueState.page;
+      var start = (page - 1) * CATALOGUE_PAGE_SIZE;
+      var end = start + CATALOGUE_PAGE_SIZE;
+
+      catalogueCards.forEach(function (card) { card.hidden = true; card.style.order = ''; });
+      list.forEach(function (card, i) {
+        card.style.order = String(i);
+        card.hidden = i < start || i >= end;
+      });
+
+      if (catalogueRange) catalogueRange.textContent = list.length ? (start + 1) + '–' + Math.min(end, list.length) : '0';
+      if (catalogueTotal) catalogueTotal.textContent = String(list.length);
+      if (catalogueEmpty) catalogueEmpty.hidden = list.length > 0;
+      renderPager(pages, page);
+    }
+
+    function applyView(view) {
+      catalogueState.view = view;
+      catalogueState.page = 1;
+      catalogueViews.forEach(function (link) {
+        var active = link.dataset.view === view;
+        link.classList.toggle('is-active', active);
+        if (active) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      if (heroDefaults) {
+        var copy = heroCopy[view] || heroDefaults;
+        heroKicker.textContent = copy.kicker;
+        heroTitle.textContent = copy.title;
+        heroIntro.textContent = copy.intro;
+        heroMeta.textContent = copy.meta;
+      }
+      renderCatalogue();
+    }
+
+    function viewFromUrl() {
+      var view = new URLSearchParams(window.location.search).get('view');
+      return view === 'new' || view === 'best' ? view : 'all';
+    }
+
+    catalogueViews.forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        var view = link.dataset.view;
+        window.history.pushState({ view: view }, '', window.location.pathname + (view === 'all' ? '' : '?view=' + view));
+        applyView(view);
+      });
+    });
+
+    window.addEventListener('popstate', function () { applyView(viewFromUrl()); });
+
     catalogueButtons.forEach(function (button) {
       button.addEventListener('click', function () {
-        var filter = button.dataset.filter;
+        catalogueState.filter = button.dataset.filter;
+        catalogueState.page = 1;
         catalogueButtons.forEach(function (b) {
           var active = b === button;
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-pressed', String(active));
         });
-        var primaryOrder = ['portable', 'desktop', 'mini', 'desk', 'lifestyle'];
-        var shown = 0;
-        catalogueCards.forEach(function (card) {
-          var families = (card.dataset.families || '').split(' ');
-          var match = filter === 'all' || families.indexOf(filter) !== -1;
-          card.hidden = !match;
-          if (match) {
-            shown++;
-            card.classList.add('is-visible');
-            var primary = primaryOrder.filter(function (family) { return families.indexOf(family) !== -1; })[0];
-            /* Products listed in several old-site categories stay in each filter,
-               but their main family is shown first. */
-            card.style.order = filter === 'all' || primary === filter ? '' : '1';
-          }
-        });
-        if (catalogueVisible) catalogueVisible.textContent = String(shown);
+        renderCatalogue();
       });
     });
+
+    applyView(viewFromUrl());
   }
 
   /* Product detail dialog */
