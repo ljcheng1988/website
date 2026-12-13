@@ -75,6 +75,7 @@
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-pressed', String(active));
         });
+        var primaryOrder = ['portable', 'desktop', 'mini', 'desk', 'lifestyle'];
         var shown = 0;
         catalogueCards.forEach(function (card) {
           var families = (card.dataset.families || '').split(' ');
@@ -83,6 +84,10 @@
           if (match) {
             shown++;
             card.classList.add('is-visible');
+            var primary = primaryOrder.filter(function (family) { return families.indexOf(family) !== -1; })[0];
+            /* Products listed in several old-site categories stay in each filter,
+               but their main family is shown first. */
+            card.style.order = filter === 'all' || primary === filter ? '' : '1';
           }
         });
         if (catalogueVisible) catalogueVisible.textContent = String(shown);
