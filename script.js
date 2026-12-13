@@ -62,6 +62,92 @@
     g.addEventListener('dragstart', function (e) { e.preventDefault(); });
   });
 
+  /* Product catalogue filters */
+  var catalogueButtons = document.querySelectorAll('.catalogue-filters .filter-btn');
+  var catalogueCards = document.querySelectorAll('.catalogue-card');
+  var catalogueVisible = document.getElementById('catalogue-visible');
+  if (catalogueButtons.length && catalogueCards.length) {
+    catalogueButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var filter = button.dataset.filter;
+        catalogueButtons.forEach(function (b) {
+          var active = b === button;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        var shown = 0;
+        catalogueCards.forEach(function (card) {
+          var families = (card.dataset.families || '').split(' ');
+          var match = filter === 'all' || families.indexOf(filter) !== -1;
+          card.hidden = !match;
+          if (match) {
+            shown++;
+            card.classList.add('is-visible');
+          }
+        });
+        if (catalogueVisible) catalogueVisible.textContent = String(shown);
+      });
+    });
+  }
+
+  /* Product detail dialog */
+  var dialog = document.getElementById('product-dialog');
+  if (dialog && typeof dialog.showModal === 'function' && catalogueCards.length) {
+    var dialogImage = document.getElementById('dialog-image');
+    var dialogTitle = document.getElementById('dialog-title');
+    var dialogTag = document.getElementById('dialog-tag');
+    var dialogSku = document.getElementById('dialog-sku');
+    var dialogEmpty = document.getElementById('dialog-empty');
+    var dialogInquire = document.getElementById('dialog-inquire');
+    var fieldMap = { size: 'dialog-size', package: 'dialog-package', qty: 'dialog-qty', carton: 'dialog-carton', age: 'dialog-age', colours: 'dialog-colours', delivery: 'dialog-delivery' };
+
+    catalogueCards.forEach(function (card) {
+      card.addEventListener('click', function () {
+        var d = card.dataset;
+        dialogImage.src = d.image;
+        dialogImage.alt = d.title + ' — WAXSAM';
+        dialogTitle.textContent = d.title;
+        dialogTag.textContent = d.sub;
+        dialogSku.textContent = d.item ? 'Item No. ' + d.item : 'Specifications available on request';
+
+        var anySpec = false;
+        Object.keys(fieldMap).forEach(function (key) {
+          var value = d[key] || '';
+          var row = document.getElementById(fieldMap[key]).closest('.spec-row');
+          var target = document.getElementById(fieldMap[key]);
+          target.textContent = value;
+          row.hidden = !value;
+          if (value) anySpec = true;
+        });
+        dialogEmpty.hidden = anySpec;
+
+        var subject = 'Product inquiry — ' + d.title + (d.item ? ' (' + d.item + ')' : '');
+        var body = [
+          'Hello WAXSAM,',
+          '',
+          'I am interested in this product:',
+          'Product: ' + d.title,
+          d.item ? 'Item No.: ' + d.item : '',
+          d.size ? 'Product size: ' + d.size : '',
+          d.colours ? 'Colours: ' + d.colours : '',
+          '',
+          'Target quantity:',
+          'Target market:',
+          'Customization needed:',
+          '',
+          'Please send pricing and sample details.',
+        ].filter(function (line) { return line !== ''; }).join('\n');
+        dialogInquire.href = 'mailto:waxsam@outlook.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
+        dialog.showModal();
+      });
+    });
+
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+
   /* Contact form -> prefilled email */
   var form = document.getElementById('inquiry-form');
   if (form) {
