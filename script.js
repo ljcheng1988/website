@@ -24,15 +24,20 @@
     });
   }
 
-  /* Product filters */
-  var filterButtons = document.querySelectorAll('.filter-btn');
+  /* Product filters (homepage) */
+  var filterButtons = document.querySelectorAll('.products .filter-btn[data-filter]');
   var products = document.querySelectorAll('.product-card');
   filterButtons.forEach(function (button) {
     button.addEventListener('click', function () {
       var filter = button.dataset.filter;
-      filterButtons.forEach(function (b) { b.classList.toggle('is-active', b === button); });
+      var wasActive = button.classList.contains('is-active');
+      filterButtons.forEach(function (b) {
+        var active = b === button && !wasActive;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
       products.forEach(function (card) {
-        card.classList.toggle('is-hidden', filter !== 'all' && card.dataset.category !== filter);
+        card.classList.toggle('is-hidden', !wasActive && card.dataset.category !== filter);
       });
     });
   });
@@ -223,10 +228,12 @@
 
     catalogueButtons.forEach(function (button) {
       button.addEventListener('click', function () {
-        catalogueState.filter = button.dataset.filter;
+        /* Tap an active family again to go back to all products. */
+        var next = catalogueState.filter === button.dataset.filter ? 'all' : button.dataset.filter;
+        catalogueState.filter = next;
         catalogueState.page = 1;
         catalogueButtons.forEach(function (b) {
-          var active = b === button;
+          var active = b.dataset.filter === next;
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-pressed', String(active));
         });

@@ -41,7 +41,16 @@
           </div>
         </div>
         <a href="#oem">OEM / ODM</a>
-        <a href="#quality">Quality</a>
+        <div class="nav-item">
+          <a class="nav-link" href="quality/">Quality</a>
+          <button class="nav-caret" type="button" aria-expanded="false" aria-controls="quality-submenu" aria-label="Show quality menu"><span aria-hidden="true"></span></button>
+          <div class="nav-submenu" id="quality-submenu">
+            <a href="quality/qc-process/">QC Process</a>
+            <a href="quality/safety-testing/">Safety Testing</a>
+            <a href="quality/audit-compliance/">Factory Audit &amp; Compliance</a>
+            <a href="quality/certifications/">Certifications</a>
+          </div>
+        </div>
         <a href="about/">About</a>
         <a href="#insights">Insights</a>
         <a class="btn btn-small btn-outline" href="#contact">Get in touch</a>
@@ -121,9 +130,9 @@
         </div>
 
         <div class="filters reveal" role="group" aria-label="Filter products">
-          <button class="filter-btn is-active" type="button" data-filter="all">All products</button>
-          <button class="filter-btn" type="button" data-filter="fan">Fans</button>
-          <button class="filter-btn" type="button" data-filter="lamp">Lamps</button>
+          <a class="filter-btn" href="products/">All products</a>
+          <button class="filter-btn" type="button" data-filter="fan" aria-pressed="false">Fans</button>
+          <button class="filter-btn" type="button" data-filter="lamp" aria-pressed="false">Lamps</button>
         </div>
 
         <div class="product-grid">
