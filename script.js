@@ -244,6 +244,40 @@
     applyView(viewFromUrl());
   }
 
+  /* Test report carousel */
+  document.querySelectorAll('[data-cert-carousel]').forEach(function (carousel) {
+    var slides = Array.prototype.slice.call(carousel.querySelectorAll('[data-cert-slide]'));
+    if (!slides.length) return;
+    var scope = carousel.closest('section') || document;
+    var label = scope.querySelector('[data-cert-label]');
+    var meta = scope.querySelector('[data-cert-meta]');
+    var count = scope.querySelector('[data-cert-count]');
+    var index = 0;
+    function render() {
+      slides.forEach(function (slide, i) {
+        slide.classList.toggle('is-active', i === index);
+        slide.classList.toggle('is-prev', i === (index - 1 + slides.length) % slides.length);
+        slide.classList.toggle('is-next', i === (index + 1) % slides.length);
+      });
+      if (label) label.textContent = slides[index].dataset.label;
+      if (meta) meta.textContent = slides[index].dataset.meta;
+      if (count) count.textContent = (index + 1) + ' / ' + slides.length;
+    }
+    function go(delta) {
+      index = (index + delta + slides.length) % slides.length;
+      render();
+    }
+    var prev = carousel.querySelector('[data-cert-prev]');
+    var next = carousel.querySelector('[data-cert-next]');
+    if (prev) prev.addEventListener('click', function () { go(-1); });
+    if (next) next.addEventListener('click', function () { go(1); });
+    carousel.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowLeft') { event.preventDefault(); go(-1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); go(1); }
+    });
+    render();
+  });
+
   /* Product detail dialog */
   var dialog = document.getElementById('product-dialog');
   if (dialog && typeof dialog.showModal === 'function' && catalogueCards.length) {
