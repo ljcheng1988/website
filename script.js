@@ -289,47 +289,89 @@
     var dialogInquire = document.getElementById('dialog-inquire');
     var fieldMap = { size: 'dialog-size', package: 'dialog-package', qty: 'dialog-qty', carton: 'dialog-carton', age: 'dialog-age', colours: 'dialog-colours', delivery: 'dialog-delivery' };
 
-    catalogueCards.forEach(function (card) {
-      card.addEventListener('click', function () {
-        var d = card.dataset;
-        dialogImage.src = d.image;
-        dialogImage.alt = d.title + ' — WAXSAM';
-        dialogTitle.textContent = d.title;
-        dialogTag.textContent = d.sub;
-        dialogSku.textContent = d.item ? 'Item No. ' + d.item : 'Specifications available on request';
+    function productSlug(card) {
+      var m = (card.dataset.image || '').match(/([^/]+)\.webp$/);
+      return m ? m[1] : '';
+    }
 
-        var anySpec = false;
-        Object.keys(fieldMap).forEach(function (key) {
-          var value = d[key] || '';
-          var row = document.getElementById(fieldMap[key]).closest('.spec-row');
-          var target = document.getElementById(fieldMap[key]);
-          target.textContent = value;
-          row.hidden = !value;
-          if (value) anySpec = true;
-        });
-        dialogEmpty.hidden = anySpec;
+    function productUrl(slug) {
+      var params = new URLSearchParams(window.location.search);
+      if (slug) params.set('product', slug); else params.delete('product');
+      var query = params.toString();
+      return window.location.pathname + (query ? '?' + query : '');
+    }
 
-        var subject = 'Product inquiry — ' + d.title + (d.item ? ' (' + d.item + ')' : '');
-        var body = [
-          'Hello WAXSAM,',
-          '',
-          'I am interested in this product:',
-          'Product: ' + d.title,
-          d.item ? 'Item No.: ' + d.item : '',
-          d.size ? 'Product size: ' + d.size : '',
-          d.colours ? 'Colours: ' + d.colours : '',
-          '',
-          'Target quantity:',
-          'Target market:',
-          'Customization needed:',
-          '',
-          'Please send pricing and sample details.',
-        ].filter(function (line) { return line !== ''; }).join('\n');
-        dialogInquire.href = 'mailto:waxsam@outlook.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    function openCard(card) {
+      var d = card.dataset;
+      dialogImage.src = d.image;
+      dialogImage.alt = d.title + ' — WAXSAM';
+      dialogTitle.textContent = d.title;
+      dialogTag.textContent = d.sub;
+      dialogSku.textContent = d.item ? 'Item No. ' + d.item : 'Specifications available on request';
 
-        dialog.showModal();
+      var anySpec = false;
+      Object.keys(fieldMap).forEach(function (key) {
+        var value = d[key] || '';
+        var row = document.getElementById(fieldMap[key]).closest('.spec-row');
+        var target = document.getElementById(fieldMap[key]);
+        target.textContent = value;
+        row.hidden = !value;
+        if (value) anySpec = true;
       });
+      dialogEmpty.hidden = anySpec;
+
+      var subject = 'Product inquiry — ' + d.title + (d.item ? ' (' + d.item + ')' : '');
+      var body = [
+        'Hello WAXSAM,',
+        '',
+        'I am interested in this product:',
+        'Product: ' + d.title,
+        d.item ? 'Item No.: ' + d.item : '',
+        d.size ? 'Product size: ' + d.size : '',
+        d.colours ? 'Colours: ' + d.colours : '',
+        '',
+        'Target quantity:',
+        'Target market:',
+        'Customization needed:',
+        '',
+        'Please send pricing and sample details.',
+      ].filter(function (line) { return line !== ''; }).join('\n');
+      dialogInquire.href = 'mailto:waxsam@outlook.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
+      var slug = productSlug(card);
+      if (slug) window.history.replaceState(null, '', productUrl(slug));
+      dialog.showModal();
+    }
+
+    catalogueCards.forEach(function (card) {
+      card.addEventListener('click', function () { openCard(card); });
     });
+
+    dialog.addEventListener('close', function () {
+      window.history.replaceState(null, '', productUrl(''));
+    });
+
+    var copyButton = document.getElementById('dialog-copy');
+    if (copyButton) {
+      copyButton.addEventListener('click', function () {
+        var link = window.location.href;
+        function done() {
+          copyButton.textContent = 'Link copied';
+          window.setTimeout(function () { copyButton.textContent = 'Copy link'; }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(link).then(done, function () { window.prompt('Copy this link:', link); });
+        } else {
+          window.prompt('Copy this link:', link);
+        }
+      });
+    }
+
+    var deepLink = new URLSearchParams(window.location.search).get('product');
+    if (deepLink) {
+      var deepCard = catalogueCards.filter(function (card) { return productSlug(card) === deepLink; })[0];
+      if (deepCard) openCard(deepCard);
+    }
 
     dialog.addEventListener('click', function (event) {
       if (event.target === dialog) dialog.close();
