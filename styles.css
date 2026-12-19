@@ -306,6 +306,8 @@ a.product-card:focus-visible { outline: 3px solid var(--sun); outline-offset: 2p
 .subpage-hero h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.05; margin: 12px 0 14px; }
 .subpage-hero p { max-width: 720px; color: var(--muted); margin: 0; font-size: 1rem; }
 .subpage-hero p.subpage-hero-actions { margin: 36px 0 0; }
+.subpage-hero .entity-line { margin: 0 0 12px; color: var(--ink); font-size: .95rem; }
+.subpage-hero .entity-line strong { font-weight: 700; }
 .subpage-hero--video { position: relative; overflow: hidden; }
 .subpage-hero-video { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .subpage-hero--video::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(13, 20, 29, .38), rgba(13, 20, 29, .18)); }
