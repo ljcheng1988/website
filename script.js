@@ -339,6 +339,8 @@
       dialogInquire.href = 'mailto:waxsam@outlook.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 
       var slug = productSlug(card);
+      var pageLink = document.getElementById('dialog-page');
+      if (pageLink) pageLink.href = slug ? slug + '/' : '../products/';
       if (slug) window.history.replaceState(null, '', productUrl(slug));
       dialog.showModal();
     }
