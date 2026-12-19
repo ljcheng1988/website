@@ -81,3 +81,4 @@ GitHub Pages is kept only as a secondary preview at `https://ljcheng1988.github.
 - `v1.0T` — restores the QC Process hero video after it was lost when the Quality pages were regenerated. The video hero is now part of the page generator, so it survives future rebuilds.
 - `v1.0U` — replaces the amfori BSCI audit image (`assets/certificates/audit-01.webp`) with the newly uploaded original. The image content is unchanged; it is only converted to WebP at its original 848 × 1216 size.
 - `v1.0V` — links the eight homepage product cards and the hero CTA to `products/`. Adds `sitemap.xml` and `robots.txt`, canonical tags on every page, shareable product deep links (`products/?product=<slug>` with a Copy link button), and English keyword copy on the trade-show page.
+- `v1.0W` — adds the Bing Webmaster Tools verification file (`BingSiteAuth.xml`) to the site root.
