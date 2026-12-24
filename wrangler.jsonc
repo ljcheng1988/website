@@ -10,5 +10,8 @@
   },
   "observability": {
     "enabled": true
+  },
+  "vars": {
+    "WEB3FORMS_ACCESS_KEY": "c7d44a75-f745-4926-ac2c-fcf3ec352abf"
   }
 }
