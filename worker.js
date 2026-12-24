@@ -131,7 +131,8 @@ export default {
         });
         const out = await res.json().catch(() => ({}));
         if (!res.ok || !out.success) {
-          return json({ ok: false, error: 'Delivery failed. Please message us on WhatsApp.' }, 502);
+          const bodyText = await res.text().catch(() => '');
+          return json({ ok: false, error: 'Delivery failed. Please message us on WhatsApp.', upstream: { status: res.status, body: bodyText.slice(0, 300), parsed: out } }, 502);
         }
       } else if (env.RESEND_API_KEY) {
         const res = await fetch('https://api.resend.com/emails', {
