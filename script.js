@@ -362,7 +362,7 @@
     });
   }
 
-  /* Contact form -> POST /api/inquiry */
+  /* Contact form -> Web3Forms API */
   var form = document.getElementById('inquiry-form');
   if (form) {
     var status = document.getElementById('form-status');
@@ -373,22 +373,18 @@
       if (!form.reportValidity()) return;
       if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending\u2026'; }
       if (status) { status.className = 'form-status'; status.textContent = ''; }
-      var payload = {};
-      var entries = new FormData(form).entries();
-      var step = entries.next();
-      while (!step.done) { payload[step.value[0]] = step.value[1]; step = entries.next(); }
-      fetch('/api/inquiry', {
+      fetch(form.action, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
       }).then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (out) { return { ok: res.ok && out.ok, error: out.error }; });
+        return res.json().catch(function () { return {}; }).then(function (out) { return { ok: res.ok && out.success, error: out.message }; });
       }).then(function (result) {
         if (result.ok) {
           form.reset();
           if (status) { status.className = 'form-status is-success'; status.textContent = 'Thanks \u2014 your inquiry has been sent. We will reply soon.'; }
         } else {
-          if (status) { status.className = 'form-status is-error'; status.textContent = result.error || 'Could not send your inquiry. Please use the WhatsApp link below.'; }
+          if (status) { status.className = 'form-status is-error'; status.textContent = 'Could not send your inquiry. Please use the WhatsApp link below.'; }
         }
       }).catch(function () {
         if (status) { status.className = 'form-status is-error'; status.textContent = 'Could not send your inquiry. Please use the WhatsApp link below.'; }

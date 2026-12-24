@@ -317,13 +317,16 @@
             <div><span aria-hidden="true">⌖</span><span><small>Address</small>Wenguan Road, Chenghai, Shantou City, Guangdong Province, China 515800</span></div>
           </div>
         </div>
-        <form class="contact-form reveal" id="inquiry-form" action="/api/inquiry" method="post">
+        <form class="contact-form reveal" id="inquiry-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="c7d44a75-f745-4926-ac2c-fcf3ec352abf">
+          <input type="hidden" name="subject" value="Website inquiry from waxsam.com">
+          <input type="hidden" name="from_name" value="WAXSAM Website">
+          <input type="checkbox" name="botcheck" class="form-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="form-row"><label for="name">Your name<span>*</span></label><input id="name" name="name" type="text" required placeholder="e.g. Alex Chen"></div>
           <div class="form-row"><label for="email">Email<span>*</span></label><input id="email" name="email" type="email" required placeholder="you@company.com"></div>
           <div class="form-row"><label for="company">Company</label><input id="company" name="company" type="text" placeholder="Company or brand name"></div>
           <div class="form-row"><label for="interest">I’m interested in</label><select id="interest" name="interest"><option>Portable fans</option><option>Desktop fans</option><option>Mini lamps &amp; night lights</option><option>Desktop lamps</option><option>OEM / ODM project</option><option>Full catalogue</option></select></div>
           <div class="form-row"><label for="message">Message<span>*</span></label><textarea id="message" name="message" rows="4" required placeholder="Tell us about your product, quantity or target market…"></textarea></div>
-          <div class="form-hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <button class="btn btn-primary btn-full" type="submit">Send inquiry <span aria-hidden="true">→</span></button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           <a class="form-whatsapp" href="https://wa.me/8615815304222?text=Inquiry%20from%20waxsam.com" target="_blank" rel="noopener">Prefer WhatsApp? Send an inquiry directly <span aria-hidden="true">→</span></a>

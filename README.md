@@ -43,25 +43,16 @@ GitHub holds the source code. The live test site is served by a Cloudflare Worke
 npx wrangler deploy
 ```
 
-`wrangler.jsonc` names the Worker `website` and serves the repository root as static assets; `.assetsignore` lists repository files that should not be published when deploying with Wrangler.## Inquiry form endpoint
-
-`worker.js` handles `POST /api/inquiry` in front of the static assets (`run_worker_first` covers `/api/*`). It validates submissions, applies a honeypot and a basic per-IP rate limit, and forwards inquiries by email.
-
-The Web3Forms access key (`WEB3FORMS_ACCESS_KEY`) is a public form identifier, safe to expose per Web3Forms documentation, and is set in `vars` in `wrangler.jsonc`. A Resend key is an alternative and must stay secret:
-
-```bash
-# Option B: Resend (requires a verified sending domain)
-npx wrangler secret put RESEND_API_KEY
-npx wrangler secret put MAIL_FROM      # optional, e.g. site@your-verified-domain.com
-npx wrangler secret put INQUIRY_TO     # optional, defaults to waxsam@outlook.com
-```
-
-If neither delivery option is configured, `/api/inquiry` returns HTTP 503 and the form shows the WhatsApp fallback link rather than silently losing messages.
+`wrangler.jsonc` names the Worker `website` and serves the repository root as static assets; `.assetsignore` lists repository files that should not be published when deploying with Wrangler.## Inquiry form
+The contact form on the homepage posts directly to the Web3Forms API (`https://api.web3forms.com/submit`) from the browser. The access key in the hidden `access_key` field is a public form identifier, safe to expose per Web3Forms documentation; it is also set as `WEB3FORMS_ACCESS_KEY` in `wrangler.jsonc` vars.
 
+`worker.js` additionally exposes `POST /api/inquiry` for a server-side path: it validates input, applies a honeypot and per-IP rate limit, and forwards by email through Web3Forms or Resend. Web3Forms can rate-limit shared Cloudflare Worker egress IPs (HTTP 429), which is why the site form calls the API directly. A Resend key is an alternative and must stay secret:
 
-The live test domain is `https://thrivingelephant.xyz` (apex), served through Cloudflare. The `www` subdomain is not configured yet; add a Cloudflare redirect rule from `www.thrivingelephant.xyz/*` to `https://thrivingelephant.xyz/$1` if both forms are needed.
-
-GitHub Pages is kept only as a secondary preview at `https://ljcheng1988.github.io/website/`; its custom domain setting has been removed to avoid conflicts with Cloudflare.
+```bash
+npx wrangler secret put RESEND_API_KEY
+npx wrangler secret put MAIL_FROM      # optional, e.g. site@your-verified-domain.com
+npx wrangler secret put INQUIRY_TO     # optional, defaults to waxsam@outlook.com
+```
 
 ## Contact details shown on the site
 
@@ -102,3 +93,4 @@ GitHub Pages is kept only as a secondary preview at `https://ljcheng1988.github.
 - `v1.1A` — points each homepage product card to its matching family hub (`/fans/portable/`, `/fans/desktop/`, `/lamps/mini/`, `/lamps/desktop/`) instead of the catalogue index.
 - `v1.1B` — adds direct category CTAs on the homepage hero, turns the homepage Fans / Lamps filter buttons into real category links, adds a category entry band to `/about/tradeshows/` and `/pricing/`, and replaces the mailto inquiry form with a `POST /api/inquiry` Cloudflare Worker endpoint (Web3Forms or Resend via secrets) plus a WhatsApp fallback link.
 - `v1.1C` — sets the public Web3Forms access key in `wrangler.jsonc` vars so the inquiry endpoint can deliver mail without a secret-put step.
+- `v1.1D` — the homepage form posts straight to the Web3Forms API from the browser (real endpoint, no mail app), with a WhatsApp fallback; the Worker endpoint stays as an optional server-side path.
