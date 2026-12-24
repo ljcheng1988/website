@@ -89,6 +89,8 @@
           <div class="hero-actions">
             <a class="btn btn-primary" href="products/">Explore products <span aria-hidden="true">→</span></a>
             <a class="btn btn-ghost" href="oem-odm/">OEM / ODM services</a>
+            <a class="btn btn-outline btn-small" href="fans/portable/">Portable fans</a>
+            <a class="btn btn-outline btn-small" href="lamps/mini/">Mini lamps</a>
           </div>
           <div class="hero-note">
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14l8-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -135,8 +137,8 @@
 
         <div class="filters reveal" role="group" aria-label="Filter products">
           <a class="filter-btn" href="products/">All products</a>
-          <button class="filter-btn" type="button" data-filter="fan" aria-pressed="false">Fans</button>
-          <button class="filter-btn" type="button" data-filter="lamp" aria-pressed="false">Lamps</button>
+          <a class="filter-btn" href="fans/portable/">Fans</a>
+          <a class="filter-btn" href="lamps/mini/">Lamps</a>
         </div>
 
         <div class="product-grid">
@@ -315,14 +317,17 @@
             <div><span aria-hidden="true">⌖</span><span><small>Address</small>Wenguan Road, Chenghai, Shantou City, Guangdong Province, China 515800</span></div>
           </div>
         </div>
-        <form class="contact-form reveal" id="inquiry-form" action="mailto:waxsam@outlook.com" method="post" enctype="text/plain">
+        <form class="contact-form reveal" id="inquiry-form" action="/api/inquiry" method="post">
           <div class="form-row"><label for="name">Your name<span>*</span></label><input id="name" name="name" type="text" required placeholder="e.g. Alex Chen"></div>
           <div class="form-row"><label for="email">Email<span>*</span></label><input id="email" name="email" type="email" required placeholder="you@company.com"></div>
           <div class="form-row"><label for="company">Company</label><input id="company" name="company" type="text" placeholder="Company or brand name"></div>
           <div class="form-row"><label for="interest">I’m interested in</label><select id="interest" name="interest"><option>Portable fans</option><option>Desktop fans</option><option>Mini lamps &amp; night lights</option><option>Desktop lamps</option><option>OEM / ODM project</option><option>Full catalogue</option></select></div>
           <div class="form-row"><label for="message">Message<span>*</span></label><textarea id="message" name="message" rows="4" required placeholder="Tell us about your product, quantity or target market…"></textarea></div>
+          <div class="form-hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <button class="btn btn-primary btn-full" type="submit">Send inquiry <span aria-hidden="true">→</span></button>
-          <p class="form-note">Your email app will open with the message ready to send.</p>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <a class="form-whatsapp" href="https://wa.me/8615815304222?text=Inquiry%20from%20waxsam.com" target="_blank" rel="noopener">Prefer WhatsApp? Send an inquiry directly <span aria-hidden="true">→</span></a>
+          <p class="form-note">We reply to inquiries within 1–2 business days.</p>
         </form>
       </div>
     </section>

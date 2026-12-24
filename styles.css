@@ -648,3 +648,19 @@ a.product-card:focus-visible { outline: 3px solid var(--sun); outline-offset: 2p
 .product-detail-info h2 { margin-top: 0; }
 .product-detail-actions { justify-content: flex-start; margin-top: 18px; }
 @media (max-width: 860px) { .product-detail-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Category entry band ---------- */
+.category-strip { padding-block: 40px; background: var(--cream); border-top: 1px solid var(--line); }
+.category-strip-inner { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+.category-strip h2 { margin: 6px 0 0; font-size: clamp(1.2rem, 2vw, 1.6rem); }
+.category-strip-links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ---------- Inquiry form status and WhatsApp fallback ---------- */
+.form-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+.form-status { margin: 10px 0 0; font-size: .88rem; font-weight: 600; text-align: center; }
+.form-status:empty { display: none; }
+.form-status.is-success { color: #1f7a4c; }
+.form-status.is-error { color: #b4362c; }
+.form-whatsapp { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 12px; font-size: .88rem; font-weight: 700; color: var(--coral-dark); text-decoration: none; }
+.form-whatsapp:hover { text-decoration: underline; }
+@media (max-width: 640px) { .category-strip-inner { justify-content: flex-start; } }

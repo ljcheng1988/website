@@ -24,24 +24,6 @@
     });
   }
 
-  /* Product filters (homepage) */
-  var filterButtons = document.querySelectorAll('.products .filter-btn[data-filter]');
-  var products = document.querySelectorAll('.product-card');
-  filterButtons.forEach(function (button) {
-    button.addEventListener('click', function () {
-      var filter = button.dataset.filter;
-      var wasActive = button.classList.contains('is-active');
-      filterButtons.forEach(function (b) {
-        var active = b === button && !wasActive;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-pressed', String(active));
-      });
-      products.forEach(function (card) {
-        card.classList.toggle('is-hidden', !wasActive && card.dataset.category !== filter);
-      });
-    });
-  });
-
   /* Reveal on scroll */
   var reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
@@ -380,24 +362,39 @@
     });
   }
 
-  /* Contact form -> prefilled email */
+  /* Contact form -> POST /api/inquiry */
   var form = document.getElementById('inquiry-form');
   if (form) {
+    var status = document.getElementById('form-status');
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var defaultLabel = submitBtn ? submitBtn.innerHTML : '';
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       if (!form.reportValidity()) return;
-      var data = new FormData(form);
-      var subject = 'Website inquiry — ' + (data.get('interest') || 'General');
-      var body = [
-        'Name: ' + (data.get('name') || ''),
-        'Email: ' + (data.get('email') || ''),
-        'Company: ' + (data.get('company') || ''),
-        'Interested in: ' + (data.get('interest') || ''),
-        '',
-        'Message:',
-        data.get('message') || ''
-      ].join('\n');
-      window.location.href = 'mailto:waxsam@outlook.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending\u2026'; }
+      if (status) { status.className = 'form-status'; status.textContent = ''; }
+      var payload = {};
+      var entries = new FormData(form).entries();
+      var step = entries.next();
+      while (!step.done) { payload[step.value[0]] = step.value[1]; step = entries.next(); }
+      fetch('/api/inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (out) { return { ok: res.ok && out.ok, error: out.error }; });
+      }).then(function (result) {
+        if (result.ok) {
+          form.reset();
+          if (status) { status.className = 'form-status is-success'; status.textContent = 'Thanks \u2014 your inquiry has been sent. We will reply soon.'; }
+        } else {
+          if (status) { status.className = 'form-status is-error'; status.textContent = result.error || 'Could not send your inquiry. Please use the WhatsApp link below.'; }
+        }
+      }).catch(function () {
+        if (status) { status.className = 'form-status is-error'; status.textContent = 'Could not send your inquiry. Please use the WhatsApp link below.'; }
+      }).then(function () {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = defaultLabel; }
+      });
     });
   }
 })();

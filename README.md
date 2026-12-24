@@ -43,7 +43,22 @@ GitHub holds the source code. The live test site is served by a Cloudflare Worke
 npx wrangler deploy
 ```
 
-`wrangler.jsonc` names the Worker `website` and serves the repository root as static assets; `.assetsignore` lists repository files that should not be published when deploying with Wrangler.
+`wrangler.jsonc` names the Worker `website` and serves the repository root as static assets; `.assetsignore` lists repository files that should not be published when deploying with Wrangler.## Inquiry form endpoint
+
+`worker.js` handles `POST /api/inquiry` in front of the static assets (`run_worker_first` covers `/api/*`). It validates submissions, applies a honeypot and a basic per-IP rate limit, and forwards inquiries by email. Set one of these secrets in Cloudflare (never commit credentials):
+
+```bash
+# Option A: Web3Forms (free tier, no domain verification needed)
+npx wrangler secret put WEB3FORMS_ACCESS_KEY
+
+# Option B: Resend (requires a verified sending domain)
+npx wrangler secret put RESEND_API_KEY
+npx wrangler secret put MAIL_FROM      # optional, e.g. site@your-verified-domain.com
+npx wrangler secret put INQUIRY_TO     # optional, defaults to waxsam@outlook.com
+```
+
+Until a secret is set, `/api/inquiry` returns HTTP 503 and the form shows the WhatsApp fallback link rather than silently losing messages.
+
 
 The live test domain is `https://thrivingelephant.xyz` (apex), served through Cloudflare. The `www` subdomain is not configured yet; add a Cloudflare redirect rule from `www.thrivingelephant.xyz/*` to `https://thrivingelephant.xyz/$1` if both forms are needed.
 
@@ -86,3 +101,4 @@ GitHub Pages is kept only as a secondary preview at `https://ljcheng1988.github.
 - `v1.0Y` — adds the buyer-answer layer: `/oem-odm/`, `/pricing/` (MOQ and FOB price bands), a sourcing guide, four family hubs under `/fans/` and `/lamps/`, `/about/company/` and `/faq/`. Generates 245 individual product pages at `/products/<slug>/` with Product and BreadcrumbList structured data, adds Organization and FAQPage JSON-LD to the homepage, explicit AI-crawler rules in `robots.txt`, `llms.txt`, native data tables and a 266-URL sitemap.
 - `v1.0Z` — tidies the product dialog actions: the inquiry button takes a full row and Copy link / View full page sit side by side underneath.
 - `v1.1A` — points each homepage product card to its matching family hub (`/fans/portable/`, `/fans/desktop/`, `/lamps/mini/`, `/lamps/desktop/`) instead of the catalogue index.
+- `v1.1B` — adds direct category CTAs on the homepage hero, turns the homepage Fans / Lamps filter buttons into real category links, adds a category entry band to `/about/tradeshows/` and `/pricing/`, and replaces the mailto inquiry form with a `POST /api/inquiry` Cloudflare Worker endpoint (Web3Forms or Resend via secrets) plus a WhatsApp fallback link.
