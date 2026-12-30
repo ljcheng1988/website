@@ -663,4 +663,6 @@ a.product-card:focus-visible { outline: 3px solid var(--sun); outline-offset: 2p
 .form-status.is-error { color: #b4362c; }
 .form-whatsapp { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 12px; font-size: .88rem; font-weight: 700; color: var(--coral-dark); text-decoration: none; }
 .form-whatsapp:hover { text-decoration: underline; }
+.form-email { margin: 8px 0 0; font-size: .84rem; color: var(--muted); text-align: center; }
+.form-email a { color: var(--muted); text-decoration: underline; }
 @media (max-width: 640px) { .category-strip-inner { justify-content: flex-start; } }
